@@ -40,6 +40,118 @@ module.exports = {
       },
     ],
   },
+  aeroV2_USDC_alUSDb: {
+    chain: CHAIN_IDS.BASE,
+    apyIconUrls: ['./icons/aero.svg'],
+    apyTokenSymbols: ['AERO'],
+    logoUrl: ['./icons/usdc.svg', './icons/alusdb.svg'],
+    tokenNames: ['USDC', 'alUSDb'],
+    platform: ['Aero V2'],
+    tags: ['Advanced', 'Stable'],
+    tokenAddress: addresses.BASE.V2.aeroV2_USDC_alUSDb.Underlying,
+    decimals: '18',
+    vaultAddress: addresses.BASE.V2.aeroV2_USDC_alUSDb.NewVault,
+    strategyAddress: addresses.BASE.V2.aeroV2_USDC_alUSDb.NewStrategy,
+    priceFunction: {
+      type: GET_PRICE_TYPES.LP_TOKEN,
+      params: [addresses.BASE.V2.aeroV2_USDC_alUSDb.Underlying, 'USDC_base', 'alUSDb'],
+    },
+    estimateApyFunctions: [
+      {
+        type: ESTIMATED_APY_TYPES.AERO_V2,
+        params: [
+          addresses.BASE.V2.aeroV2_USDC_alUSDb.Underlying,
+          addresses.BASE.V2.aeroV2_USDC_alUSDb.Gauge,
+          addresses.BASE.AERO_new,
+          profitSharingCut10Percent,
+        ],
+      },
+    ],
+  },
+  aeroV2_AERO_USDC: {
+    chain: CHAIN_IDS.BASE,
+    apyIconUrls: ['./icons/aero.svg'],
+    apyTokenSymbols: ['AERO'],
+    logoUrl: ['./icons/aero.svg', './icons/usdc.svg'],
+    tokenNames: ['AERO', 'USDC'],
+    platform: ['Aero V2'],
+    tags: ['Advanced'],
+    tokenAddress: addresses.BASE.V2.aeroV2_AERO_USDC.Underlying,
+    decimals: '18',
+    vaultAddress: addresses.BASE.V2.aeroV2_AERO_USDC.NewVault,
+    strategyAddress: addresses.BASE.V2.aeroV2_AERO_USDC.NewStrategy,
+    priceFunction: {
+      type: GET_PRICE_TYPES.LP_TOKEN,
+      params: [addresses.BASE.V2.aeroV2_AERO_USDC.Underlying, 'AERO_new', 'USDC_base'],
+    },
+    estimateApyFunctions: [
+      {
+        type: ESTIMATED_APY_TYPES.AERO_V2,
+        params: [
+          addresses.BASE.V2.aeroV2_AERO_USDC.Underlying,
+          addresses.BASE.V2.aeroV2_AERO_USDC.Gauge,
+          addresses.BASE.AERO_new,
+          profitSharingCut10Percent,
+        ],
+      },
+    ],
+  },
+  aeroV2_WETH_USDC: {
+    chain: CHAIN_IDS.BASE,
+    apyIconUrls: ['./icons/aero.svg'],
+    apyTokenSymbols: ['AERO'],
+    logoUrl: ['./icons/eth.svg', './icons/usdc.svg'],
+    tokenNames: ['ETH', 'USDC'],
+    platform: ['Aero V2'],
+    tags: ['Advanced'],
+    tokenAddress: addresses.BASE.V2.aeroV2_WETH_USDC.Underlying,
+    decimals: '18',
+    vaultAddress: addresses.BASE.V2.aeroV2_WETH_USDC.NewVault,
+    strategyAddress: addresses.BASE.V2.aeroV2_WETH_USDC.NewStrategy,
+    priceFunction: {
+      type: GET_PRICE_TYPES.LP_TOKEN,
+      params: [addresses.BASE.V2.aeroV2_WETH_USDC.Underlying, 'WETH_base', 'USDC_base'],
+    },
+    estimateApyFunctions: [
+      {
+        type: ESTIMATED_APY_TYPES.AERO_V2,
+        params: [
+          addresses.BASE.V2.aeroV2_WETH_USDC.Underlying,
+          addresses.BASE.V2.aeroV2_WETH_USDC.Gauge,
+          addresses.BASE.AERO_new,
+          profitSharingCut10Percent,
+        ],
+      },
+    ],
+  },
+  aeroV2_WETH_VVV: {
+    chain: CHAIN_IDS.BASE,
+    apyIconUrls: ['./icons/aero.svg'],
+    apyTokenSymbols: ['AERO'],
+    logoUrl: ['./icons/eth.svg', './icons/vvv.svg'],
+    tokenNames: ['ETH', 'VVV'],
+    platform: ['Aero V2'],
+    tags: ['Advanced'],
+    tokenAddress: addresses.BASE.V2.aeroV2_WETH_VVV.Underlying,
+    decimals: '18',
+    vaultAddress: addresses.BASE.V2.aeroV2_WETH_VVV.NewVault,
+    strategyAddress: addresses.BASE.V2.aeroV2_WETH_VVV.NewStrategy,
+    priceFunction: {
+      type: GET_PRICE_TYPES.LP_TOKEN,
+      params: [addresses.BASE.V2.aeroV2_WETH_VVV.Underlying, 'WETH_base', 'VVV'],
+    },
+    estimateApyFunctions: [
+      {
+        type: ESTIMATED_APY_TYPES.AERO_V2,
+        params: [
+          addresses.BASE.V2.aeroV2_WETH_VVV.Underlying,
+          addresses.BASE.V2.aeroV2_WETH_VVV.Gauge,
+          addresses.BASE.AERO_new,
+          profitSharingCut10Percent,
+        ],
+      },
+    ],
+  },
   morpho_GPREM_USDG: {
     chain: CHAIN_IDS.ARBITRUM_ONE,
     apyIconUrls: ['./icons/arb.svg', './icons/usdg.svg'],
@@ -14765,6 +14877,42 @@ module.exports = {
     priceFunction: {
       type: GET_PRICE_TYPES.COINGECKO_ID,
       params: ['aerodrome-finance'],
+    },
+  },
+  // AERO after the Aerodrome/Velodrome merger; 'AERO' above is the legacy Aerodrome token.
+  // Priced by contract: the new token's CoinGecko id is 'aero', whose price cache key would collide
+  // with the 'AERO' entry's (keys are lowercased).
+  AERO_new: {
+    chain: CHAIN_IDS.BASE,
+    logoUrl: ['./icons/aero.svg'],
+    tokenAddress: addresses.BASE.AERO_new,
+    decimals: '18',
+    vaultAddress: null,
+    priceFunction: {
+      type: GET_PRICE_TYPES.COINGECKO_CONTRACT,
+      params: [addresses.BASE.AERO_new, CHAIN_IDS.BASE],
+    },
+  },
+  alUSDb: {
+    chain: CHAIN_IDS.BASE,
+    logoUrl: ['./icons/alusdb.svg'],
+    tokenAddress: addresses.BASE.alUSDb,
+    decimals: '18',
+    vaultAddress: null,
+    priceFunction: {
+      type: GET_PRICE_TYPES.COINGECKO_ID,
+      params: ['alchemix-alusdb'],
+    },
+  },
+  AAPLc: {
+    chain: CHAIN_IDS.BASE,
+    logoUrl: ['./icons/aaplc.svg'],
+    tokenAddress: addresses.BASE.AAPLc,
+    decimals: '8',
+    vaultAddress: null,
+    priceFunction: {
+      type: GET_PRICE_TYPES.COINGECKO_CONTRACT,
+      params: [addresses.BASE.AAPLc, CHAIN_IDS.BASE],
     },
   },
   aerodrome_AERO_USDC: {

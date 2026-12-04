@@ -5,6 +5,110 @@ const strat15PercentFactor = '0.85'
 
 module.exports = [
   {
+    chain: CHAIN_IDS.BASE,
+    id: 'aeroV2_USDC_alUSDb',
+    type: POOL_TYPES.INCENTIVE,
+    contractAddress: addresses.BASE.V2.aeroV2_USDC_alUSDb.NewPool,
+    collateralAddress: addresses.BASE.V2.aeroV2_USDC_alUSDb.NewVault,
+    rewardAPY: [],
+    rewardAPR: null,
+    rewardTokens: [addresses.BASE.iFARM],
+    rewardTokenSymbols: ['iFARM'],
+    liquidityUrl: `https://app.aero.xyz/deposit/8453-${addresses.BASE.V2.aeroV2_USDC_alUSDb.Underlying}`,
+    stakeAndDepositHelpMessage: `
+    <div class="help-message">
+      <p> The vault supplies
+       <a href="https://basescan.org/token/${addresses.BASE.V2.aeroV2_USDC_alUSDb.Underlying}" target="_blank" rel="noopener noreferrer"> Aero LP tokens </a>in an Aero gauge, earning
+       <a href="https://basescan.org/token/${addresses.BASE.AERO_new}" target="_blank" rel="noopener noreferrer">AERO</a>.
+       At every harvest, the earned rewards are converted into more
+       <a href="https://basescan.org/token/${addresses.BASE.V2.aeroV2_USDC_alUSDb.Underlying}" target="_blank" rel="noopener noreferrer"> Aero LP tokens</a>.
+      </p>
+      <p> Get the
+      <a href="https://basescan.org/token/${addresses.BASE.V2.aeroV2_USDC_alUSDb.Underlying}" target="_blank" rel="noopener noreferrer">Aero LP tokens</a> by supplying liquidity on
+      <a href="https://app.aero.xyz/deposit/8453-${addresses.BASE.V2.aeroV2_USDC_alUSDb.Underlying}" target="_blank" rel="noopener noreferrer">Aero</a>.
+      </p>
+    </div>
+   `,
+  },
+  {
+    chain: CHAIN_IDS.BASE,
+    id: 'aeroV2_AERO_USDC',
+    type: POOL_TYPES.INCENTIVE,
+    contractAddress: addresses.BASE.V2.aeroV2_AERO_USDC.NewPool,
+    collateralAddress: addresses.BASE.V2.aeroV2_AERO_USDC.NewVault,
+    rewardAPY: [],
+    rewardAPR: null,
+    rewardTokens: [addresses.BASE.iFARM],
+    rewardTokenSymbols: ['iFARM'],
+    liquidityUrl: `https://app.aero.xyz/deposit/8453-${addresses.BASE.V2.aeroV2_AERO_USDC.Underlying}`,
+    stakeAndDepositHelpMessage: `
+    <div class="help-message">
+      <p> The vault supplies
+       <a href="https://basescan.org/token/${addresses.BASE.V2.aeroV2_AERO_USDC.Underlying}" target="_blank" rel="noopener noreferrer"> Aero LP tokens </a>in an Aero gauge, earning
+       <a href="https://basescan.org/token/${addresses.BASE.AERO_new}" target="_blank" rel="noopener noreferrer">AERO</a>.
+       At every harvest, the earned rewards are converted into more
+       <a href="https://basescan.org/token/${addresses.BASE.V2.aeroV2_AERO_USDC.Underlying}" target="_blank" rel="noopener noreferrer"> Aero LP tokens</a>.
+      </p>
+      <p> Get the
+      <a href="https://basescan.org/token/${addresses.BASE.V2.aeroV2_AERO_USDC.Underlying}" target="_blank" rel="noopener noreferrer">Aero LP tokens</a> by supplying liquidity on
+      <a href="https://app.aero.xyz/deposit/8453-${addresses.BASE.V2.aeroV2_AERO_USDC.Underlying}" target="_blank" rel="noopener noreferrer">Aero</a>.
+      </p>
+    </div>
+   `,
+  },
+  {
+    chain: CHAIN_IDS.BASE,
+    id: 'aeroV2_WETH_USDC',
+    type: POOL_TYPES.INCENTIVE,
+    contractAddress: addresses.BASE.V2.aeroV2_WETH_USDC.NewPool,
+    collateralAddress: addresses.BASE.V2.aeroV2_WETH_USDC.NewVault,
+    rewardAPY: [],
+    rewardAPR: null,
+    rewardTokens: [addresses.BASE.iFARM],
+    rewardTokenSymbols: ['iFARM'],
+    liquidityUrl: `https://app.aero.xyz/deposit/8453-${addresses.BASE.V2.aeroV2_WETH_USDC.Underlying}`,
+    stakeAndDepositHelpMessage: `
+    <div class="help-message">
+      <p> The vault supplies
+       <a href="https://basescan.org/token/${addresses.BASE.V2.aeroV2_WETH_USDC.Underlying}" target="_blank" rel="noopener noreferrer"> Aero LP tokens </a>in an Aero gauge, earning
+       <a href="https://basescan.org/token/${addresses.BASE.AERO_new}" target="_blank" rel="noopener noreferrer">AERO</a>.
+       At every harvest, the earned rewards are converted into more
+       <a href="https://basescan.org/token/${addresses.BASE.V2.aeroV2_WETH_USDC.Underlying}" target="_blank" rel="noopener noreferrer"> Aero LP tokens</a>.
+      </p>
+      <p> Get the
+      <a href="https://basescan.org/token/${addresses.BASE.V2.aeroV2_WETH_USDC.Underlying}" target="_blank" rel="noopener noreferrer">Aero LP tokens</a> by supplying liquidity on
+      <a href="https://app.aero.xyz/deposit/8453-${addresses.BASE.V2.aeroV2_WETH_USDC.Underlying}" target="_blank" rel="noopener noreferrer">Aero</a>.
+      </p>
+    </div>
+   `,
+  },
+  {
+    chain: CHAIN_IDS.BASE,
+    id: 'aeroV2_WETH_VVV',
+    type: POOL_TYPES.INCENTIVE,
+    contractAddress: addresses.BASE.V2.aeroV2_WETH_VVV.NewPool,
+    collateralAddress: addresses.BASE.V2.aeroV2_WETH_VVV.NewVault,
+    rewardAPY: [],
+    rewardAPR: null,
+    rewardTokens: [addresses.BASE.iFARM],
+    rewardTokenSymbols: ['iFARM'],
+    liquidityUrl: `https://app.aero.xyz/deposit/8453-${addresses.BASE.V2.aeroV2_WETH_VVV.Underlying}`,
+    stakeAndDepositHelpMessage: `
+    <div class="help-message">
+      <p> The vault supplies
+       <a href="https://basescan.org/token/${addresses.BASE.V2.aeroV2_WETH_VVV.Underlying}" target="_blank" rel="noopener noreferrer"> Aero LP tokens </a>in an Aero gauge, earning
+       <a href="https://basescan.org/token/${addresses.BASE.AERO_new}" target="_blank" rel="noopener noreferrer">AERO</a>.
+       At every harvest, the earned rewards are converted into more
+       <a href="https://basescan.org/token/${addresses.BASE.V2.aeroV2_WETH_VVV.Underlying}" target="_blank" rel="noopener noreferrer"> Aero LP tokens</a>.
+      </p>
+      <p> Get the
+      <a href="https://basescan.org/token/${addresses.BASE.V2.aeroV2_WETH_VVV.Underlying}" target="_blank" rel="noopener noreferrer">Aero LP tokens</a> by supplying liquidity on
+      <a href="https://app.aero.xyz/deposit/8453-${addresses.BASE.V2.aeroV2_WETH_VVV.Underlying}" target="_blank" rel="noopener noreferrer">Aero</a>.
+      </p>
+    </div>
+   `,
+  },
+  {
     chain: CHAIN_IDS.ARBITRUM_ONE,
     id: 'morpho_GPREM_USDG',
     type: POOL_TYPES.INCENTIVE,
