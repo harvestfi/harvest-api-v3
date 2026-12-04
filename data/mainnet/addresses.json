@@ -2862,6 +2862,8 @@
     "wBLT": "0x4E74D4Db6c0726ccded4656d0BCE448876BB4C7A",
     "BMX": "0x548f93779fBC992010C07467cBaf329DD5F059B7",
     "axlOP": "0x994ac01750047B9d35431a7Ae4Ed312ee955E030",
+    "AERO_new": "0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee",
+    "alUSDb": "0x877014E21c32feA108B6A1f45f367efc9a2d9B9F",
     "V2": {
       "baseswap_BSWAP_ETH": {
         "Underlying": "0xE80B4F755417FB4baF4dbd23C029db3F62786523",
@@ -4732,6 +4734,34 @@
             "wrapperAddress": "0x54681b01e770BBf1670BF88d98118FE3C2a19b3D"
           }
         ]
+      },
+      "aeroV2_USDC_alUSDb": {
+        "Underlying": "0xA5e16dC9A5cae37563116D9407D8C73927675674",
+        "NewVault": "0x2d18D73a1b298C2a52A74c3c75c0770C32ee04E1",
+        "NewStrategy": "0x4a10764c37CFe5E17a9A056069253914662CBF76",
+        "NewPool": "0xcd2DC3c2a136a432D92A5B98B4Ddb662E24b1849",
+        "Gauge": "0xBd18BdD2C99cE1C8FaB955451b035CAa03184d75"
+      },
+      "aeroV2_AERO_USDC": {
+        "Underlying": "0xF634058dC94e6BF8e828E27621320C423bC8B18E",
+        "NewVault": "0x30e3173a1bC537AAd9502Ea4c23FF62e721F8a1d",
+        "NewStrategy": "0x0139f2D670De5bde6D4c9650baFB88995b8C7981",
+        "NewPool": "0x9AEc5593b0B69c7EEfFf981E7EdD838cE9C3fbf3",
+        "Gauge": "0xd424BA8ca9d4E278753DE76651a0095451e65cD1"
+      },
+      "aeroV2_WETH_USDC": {
+        "Underlying": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+        "NewVault": "0xA65C132c1106fb0Fab265057E5897417e65Ab2Ea",
+        "NewStrategy": "0xb1ff03041F8085EeBc2072FF8609B53286556070",
+        "NewPool": "0x32dAd373D7cC1eec1dF0689081c0150F6A5511F7",
+        "Gauge": "0x1D12EF783D557393a2780CB39a9d288aDe8c13B6"
+      },
+      "aeroV2_WETH_VVV": {
+        "Underlying": "0xcFC7dC24e9D302976f0B1EFB90a4D9B22b54b2A5",
+        "NewVault": "0xfB45b4385C1fC32c83BaB701330C2878dAf87330",
+        "NewStrategy": "0x8225D98B783AB3Dfc24c7Eb3071d668C85297065",
+        "NewPool": "0x19C42B6A1CD5a0e404e3308247E701d5fBE294fB",
+        "Gauge": "0x0201fb8297B493c084d201721D816Fd414BbFcfa"
       }
     }
   },
