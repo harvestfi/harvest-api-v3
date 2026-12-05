@@ -14904,17 +14904,6 @@ module.exports = {
       params: ['alchemix-alusdb'],
     },
   },
-  AAPLc: {
-    chain: CHAIN_IDS.BASE,
-    logoUrl: ['./icons/aaplc.svg'],
-    tokenAddress: addresses.BASE.AAPLc,
-    decimals: '8',
-    vaultAddress: null,
-    priceFunction: {
-      type: GET_PRICE_TYPES.COINGECKO_CONTRACT,
-      params: [addresses.BASE.AAPLc, CHAIN_IDS.BASE],
-    },
-  },
   aerodrome_AERO_USDC: {
     inactive: true,
     chain: CHAIN_IDS.BASE,
