@@ -280,7 +280,21 @@ const aeroClPoolContract = require('../contracts/aerodrome-cl-pool/contract.json
 const aeroNftManagerMethods = require('../contracts/aerodrome-nft-manager/methods')
 const aeroNftManagerContract = require('../contracts/aerodrome-nft-manager/contract.json')
 
+const aeroV2GaugeMethods = require('../contracts/aero-v2-gauge/methods')
+const aeroV2GaugeContract = require('../contracts/aero-v2-gauge/contract.json')
+
+const aeroV2VoterMethods = require('../contracts/aero-v2-voter/methods')
+const aeroV2VoterContract = require('../contracts/aero-v2-voter/contract.json')
+
 module.exports = {
+  aeroV2Gauge: {
+    methods: aeroV2GaugeMethods,
+    contract: aeroV2GaugeContract,
+  },
+  aeroV2Voter: {
+    methods: aeroV2VoterMethods,
+    contract: aeroV2VoterContract,
+  },
   aeroVoter: {
     methods: aeroVoterMethods,
     contract: aeroVoterContract,
