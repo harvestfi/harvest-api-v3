@@ -16,19 +16,20 @@ const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000'
 // IPOR Plasma Vault's `RewardsClaimManager`. Mirrors the front-end formula at
 // app.ipor.io: `(lastUpdateBalance / totalAssets) * (SECONDS_PER_YEAR / vestingTime) * 100`.
 const getApy = async (plasmaVault, factor = 1, chain) => {
-  let baseApy, incentivesApy, merklApy
+  let baseApy, projectedRewardsApy, incentivesApy, merklApy
   try {
     const fusionVault = await getFusionVault(plasmaVault, chain)
-    const interestApy = fusionVault && Number(fusionVault.apy) + Number(fusionVault.rewardsApy)
 
-    if (interestApy === null || interestApy === undefined || interestApy === '') {
+    if (!fusionVault) {
       return new BigNumber(0).toFixed(2)
     }
 
-    baseApy = new BigNumber(interestApy).times(factor)
+    baseApy = new BigNumber(fusionVault.apy || 0).times(factor)
+    projectedRewardsApy = new BigNumber(fusionVault.rewardsApy || 0).times(factor)
   } catch (err) {
     logger.error('IPOR interest APY error:', err)
     baseApy = new BigNumber(0)
+    projectedRewardsApy = new BigNumber(0)
   }
 
   try {
@@ -101,7 +102,11 @@ const getApy = async (plasmaVault, factor = 1, chain) => {
     merklApy = new BigNumber(0)
   }
 
-  return baseApy.plus(incentivesApy).plus(merklApy).toFixed(2)
+  // IPOR's `rewardsApy` projects rewards that depositors later receive through the vesting stream, so
+  // adding it while a stream is active would count them twice
+  const rewardsApy = incentivesApy.gt(0) ? incentivesApy : projectedRewardsApy
+
+  return baseApy.plus(rewardsApy).plus(merklApy).toFixed(2)
 }
 
 module.exports = {
