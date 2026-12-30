@@ -1,6 +1,6 @@
 const { get } = require('lodash')
 const { CHAIN_IDS, BALANCER_GRAPHQL_URL } = require('../constants')
-const axios = require('axios')
+const { client } = require('../http')
 const logger = require('../logger')
 
 const getChainName = networkId => {
@@ -18,7 +18,7 @@ const getChainName = networkId => {
 }
 
 const executeBalancerCall = (type, query, variables) => {
-  return axios
+  return client
     .post(BALANCER_GRAPHQL_URL, {
       query: query,
       variables: variables,
