@@ -10,7 +10,14 @@ const { getCachedContract } = require('../../../lib/web3/contractCache')
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-const getApy = async (userAddress, poolAddress, chainId, reduction, fold = false) => {
+const getApy = async (
+  userAddress,
+  poolAddress,
+  chainId,
+  reduction,
+  fold = false,
+  matchBy = 'identifier',
+) => {
   let response,
     apy = 0
 
@@ -18,7 +25,8 @@ const getApy = async (userAddress, poolAddress, chainId, reduction, fold = false
     let attempts = 0
     const maxAttempts = 3
     let success = false
-    const url = `${MERKL_ENDPOINT}opportunities/aggregate/apr?chainId=${chainId}&search=${poolAddress}`
+    // `identifier` matches this pool only; `search` also matches other pools that contain its token
+    const url = `${MERKL_ENDPOINT}opportunities/aggregate/apr?chainId=${chainId}&${matchBy}=${poolAddress}`
     const cacheKey = `${url.replace(/\W/g, '')}-${stringHash(url)}`
 
     while (attempts < maxAttempts && !success) {

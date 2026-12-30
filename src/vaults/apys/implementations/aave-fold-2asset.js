@@ -77,8 +77,9 @@ const getApy = async (supplyAsset, borrowAsset, poolAddr, strategyAddr, reductio
     supplyStakeAPY = 0
   }
 
+  // Merkl lists loop campaigns under their own ids, so an exact match on the aToken misses them
   const merklApy = new BigNumber(
-    await getMerklApy(strategyAddr, supplyAssetData.aTokenAddress, chain, 1),
+    await getMerklApy(strategyAddr, supplyAssetData.aTokenAddress, chain, 1, false, 'search'),
   )
 
   const supplyAPR = new BigNumber(supplyAssetData.currentLiquidityRate)
